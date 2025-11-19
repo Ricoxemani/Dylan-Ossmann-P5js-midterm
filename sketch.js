@@ -7,6 +7,7 @@ let cubeSize = 50;
 let cubeMargin = 30;
 let angle = 0;
 let whiteOut = 255;
+let shiftCounter = 0;
 function setup() {
   createCanvas(windowWidth, windowHeight, WEBGL);
   angleMode(RADIANS);
@@ -41,9 +42,17 @@ function draw() {
   }
 
   //shift to color
-  if(frameCount > 500){
+  shiftCounter += 1;
+  if(shiftCounter > 500 && whiteOut < 1000){
     whiteOut -= 1;
     whiteOut = constrain(whiteOut, 30, 255)
+  }
+  if(shiftCounter > 1000){
+    whiteOut += 10;
+    whiteOut = constrain(whiteOut, 30, 255)
+  }
+  if(shiftCounter > 1500){
+    shiftCounter = 500;
   }
 
 }
